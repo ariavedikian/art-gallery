@@ -536,14 +536,27 @@ styling, cluttered layouts.
   table on every parent DELETE. Queries per page are 1-5 and must not grow
   with the collection; `tests/test_performance.py` adds 30 works and checks.
 
-## Open items (as of 2026-10-29, Stage 21 Part 5; HEAD 87f36f6)
+## Open items (as of 2026-12-03, Stage 21 Part 5)
 
 **Where the next session starts** (read this first):
 
-- Stage 21 Parts 1-5 are committed and pushed (0776564, 18a5c06, 5b96bce,
-  3be57e1, 87f36f6). Part 5 is entered but not finished; see below.
-- The owner wants next: (1) to SEE the 19 works' photos on the site, and
-  (2) to learn how to edit each work's information.
+- State on 2026-12-03: everything below is committed and pushed. The
+  owner's local database was rebuilt from the current seed (18 photos, 19
+  featured, the settled editions, one admin). The owner will come back
+  with NEW ADDITIONS to the gallery: start from their request, using the
+  working style above (teach, small parts, checklist, prediction
+  question, ask before committing).
+- Open questions for the owner, raise when relevant, not all at once:
+  work 18's photo (shows a dedication; the owner hasn't answered whether
+  to show it), prices and which works are for sale, and whether to crop
+  the photos to the print (they show the frames). Never the ADAGP
+  licence: deferred, see below.
+- New works: the owner may bring more. The path is the Part 5 one
+  (research the photos and sheets, owner confirms, cite every fact in
+  `database/seed.sql`), then `python prepare_photo.py <photo> <name>` for
+  the image, alt text written from the photo, `--reset`.
+- What the owner asked for after Part 5: (1) to SEE the 19 works' photos
+  on the site, and (2) to learn how to edit each work's information.
 - (1) Done 2026-11-08, and it reverses a decision: offered a local-only
   preview, waiting, or the real site, the owner chose the real site now,
   ahead of ADAGP's written authorisation. `prepare_photo.py` makes the web
@@ -556,7 +569,8 @@ styling, cluttered layouts.
   fail. All 19 are featured. Still shown framed, as photographed (crop not
   done). **Work 18 keeps the neutral picture**: its photo shows the
   dedication the owner asked to leave out; question put to the owner.
-  ADAGP's permission is still needed before the site goes public.
+  The ADAGP licence is deferred until just before launch: see "Deferred:
+  ADAGP licence", and don't raise it until then.
 - (2) Taught 2026-10-29 ("editing" Parts 1-3). The owner decided, taking
   each recommendation:
   * *A catalogued work's facts are locked in the admin.* A work with any
@@ -581,8 +595,9 @@ styling, cluttered layouts.
 - Part 5 still needs from the owner: prices and which works are for sale
   (all are price 0, not for sale). Price and stock are the owner's
   decisions, not cited.
-- After Part 5: Part 6 (the gallery's own words, `/about`), Part 7 (images,
-  after permission), then Stage 22.
+- After Part 5: Part 6 (the gallery's own words, `/about`), what is left
+  of Part 7 (portrait sizes out of the templates; the works' photos are
+  done), then Stage 22. The ADAGP licence and Stage 14 wait for launch.
 
 **Waiting on the owner:**
 
@@ -613,8 +628,9 @@ styling, cluttered layouts.
   approved sources, never pasted; dealer listings and search summaries are
   not sources.
 - *Text now, images only after permission* (reversed by the owner for the
-  works' photos on 2026-11-08; see "Where the next session starts"; artist
-  portraits are unchanged). The ADAGP directory (checked
+  works' photos on 2026-11-08, and the licence deferred to before launch
+  on 2026-12-03: see "Deferred: ADAGP licence"; artist portraits are
+  unchanged). The ADAGP directory (checked
   2026-10-09) lists Jean Jansem (1920-2013) and Jean Carzou (1907-2000) and
   says ADAGP manages their reproduction and representation rights; every
   reproduction must carry "© Adagp, Paris, <year>". Owning a work does not
@@ -761,6 +777,45 @@ Stripe's current docs, which are the authority on their side):
 - *`MOCK_PAYMENTS` stays for development.* payments.py replaces the mock
   step inside the order flow; keep `place_order()`'s refusal in production
   for the mock path.
+
+## Deferred: ADAGP licence (before launch)
+
+Deferred by the owner on 2026-12-03, like Stage 14: **do not raise it in
+sessions before then.** It blocks the launch, not the build. The site shows
+the owner's photos of the works now (since 2026-11-08) and runs only
+locally, so nothing is published yet.
+
+**Why it is needed** (explained to the owner on 2026-12-03): owning a print
+is not owning its copyright (CPI art. L111-3; 17 U.S.C. §202 in the US).
+Both artists are in copyright -- Carzou until the end of 2070, Jansem until
+the end of 2083 -- and ADAGP manages the reproduction and communication
+rights for their heirs. A photo of a flat work is a reproduction of it.
+The sale exceptions are narrow (French auction catalogues; in-person
+display in the US), so a public site needs ADAGP's licence.
+
+**To do before launch (the owner, not Claude):**
+
+- [ ] Write to ADAGP: a site selling works the owner holds, 18 works shown
+      (titles, years, techniques are in `database/seed.sql`), image sizes
+      up to the originals' ~2100-2700px, and ask for their terms.
+      Claude offered to draft this email; take it up when ready.
+- [ ] Get the licence in writing, and its fee and conditions.
+
+**Then, in the code:**
+
+- [ ] Make `REPRODUCTION_CREDIT` in app.py say what the licence requires
+      (it says "© Adagp, Paris, 2026"; the year is the year of publication).
+- [ ] Anything else the licence asks for: a maximum image size (change
+      what `prepare_photo.py` keeps, or serve renditions only), a notice
+      on a page of its own, works it excludes.
+- [ ] If permission is refused: each work's seed row goes back to
+      `'placeholders/no-image.svg', 800, 1000` with `alt_text` NULL, and
+      `static/images/works/` is deleted. The rest of the site does not
+      depend on the photos. The files stay in git history (private repo).
+
+**Not part of this deferral:** the artists' portraits (the photographers'
+rights, still the neutral picture), and work 18's photo, which is held back
+for the owner's privacy wish about its dedication, not for ADAGP.
 
 ## Running it
 
@@ -1060,8 +1115,10 @@ Status: `[x]` done · `[~]` partly done · `[ ]` not started
       the admin should edit cited facts at all.
       **Part 6:** the gallery's own words: name, hero, homepage text, footer,
       a real `/about` page; re-measure the header if the name changes.
-      **Part 7:** real images, only after ADAGP's written authorisation:
-      the credit line, real alt text, portrait sizes out of the templates.
+      **Part 7:** real images. The works' photos, the credit line and real
+      alt text are done (2026-11-08, ahead of the licence, which is
+      deferred to before launch); portrait sizes out of the templates are
+      still to do.
 - [ ] **22 — Final refactor.** Duplication, naming, dead code, query
       efficiency, error handling, broken links, console errors.
 
