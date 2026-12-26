@@ -540,6 +540,24 @@ styling, cluttered layouts.
 
 **Where the next session starts** (read this first):
 
+- 2026-12-25: 48 more works added from the owner's photos of the gallery
+  wall and its printed labels (ids 20-67: 25 Jansem, 23 Carzou; now 67
+  works, 66 with photos). Source `gallery-labels`. The owner asked for the
+  labels' facts, so where the work seems to disagree the label's value
+  stands; the seed's "second group" comment lists the five cases, still for
+  the owner to settle. A 49th photo was *Femme au chapeau* again (work 19):
+  kept as `artworks/jansem/Woman-in-hat-2.jpg`, not added twice. Two
+  dedications are recorded because the labels print them (*Maternité*,
+  *Pêcheur sur la plage*); work 18's stays hidden. *Nature morte* (1983)
+  has its label's price, $1,900, stored but not for sale.
+- `prepare_photo.py` now shrinks a big photo to 2100px on its short side.
+- The rows were INSERTed into the owner's database, identical to the seed,
+  so no `--reset` was needed and the admin login survived.
+- The 48 phone photos are cropped to their frames and straightened (owner's
+  request, 2026-12-26): `prepare_photo.py <photo> <name>` takes the frame's
+  four corners as a third to sixth argument. The originals in `/artworks/`
+  are uncropped. *Nature morte au tournesol* shows only a strip of its lower
+  frame: the photo itself cuts it off.
 - State on 2026-12-03: everything below is committed and pushed. The
   owner's local database was rebuilt from the current seed (18 photos, 19
   featured, the settled editions, one admin). The owner will come back
@@ -548,8 +566,8 @@ styling, cluttered layouts.
   question, ask before committing).
 - Open questions for the owner, raise when relevant, not all at once:
   work 18's photo (shows a dedication; the owner hasn't answered whether
-  to show it), prices and which works are for sale, and whether to crop
-  the photos to the print (they show the frames). Never the ADAGP
+  to show it), prices and which works are for sale. The photos keep their
+  frames: the owner chose that crop (2026-12-26). Never the ADAGP
   licence: deferred, see below.
 - New works: the owner may bring more. The path is the Part 5 one
   (research the photos and sheets, owner confirms, cite every fact in
@@ -795,7 +813,7 @@ display in the US), so a public site needs ADAGP's licence.
 
 **To do before launch (the owner, not Claude):**
 
-- [ ] Write to ADAGP: a site selling works the owner holds, 18 works shown
+- [ ] Write to ADAGP: a site selling works the owner holds, 66 works shown
       (titles, years, techniques are in `database/seed.sql`), image sizes
       up to the originals' ~2100-2700px, and ask for their terms.
       Claude offered to draft this email; take it up when ready.
